@@ -3065,5 +3065,235 @@ if(document.readyState==='loading'){document.addEventListener('DOMContentLoaded'
   if (typeof updateHomeStats === "function") updateHomeStats();
 })();
 </script>
+  <script>
+(function () {
+  if (typeof QUESTION_BANK === "undefined" || typeof M !== "function" || typeof P === "undefined") return;
+
+  var replacements = {
+    // --- Provision 1 ---
+    "What does ANA Provision 1 (Respect) state?": M(
+      "Inherent dignity, worth, and unique attributes of every person are respected through compassionate care under which ANA provision?",
+      "العمل برحمة واحترام للكرامة والقيمة والصفات الفريدة لكل شخص بيتحقق تحت أنهي حكم في ANA؟",
+      ["Provision 1 (Respect)|الحكم 1 (الاحترام)", "Provision 2 (Patient commitment)|الحكم 2 (الالتزام للمريض)", "Provision 3 (Rights and safety)|الحكم 3 (الحقوق والسلامة)", "Provision 4 (Accountability)|الحكم 4 (المساءلة)"],
+      0,
+      "الكرامة والقيمة والصفات الفريدة والرحمة هي جوهر الحكم الأول (الاحترام)."
+    ),
+    "What is the practical focus of ANA Provision 1 (Respect)?": M(
+      "Which ANA provision has this practical focus: \"" + P.p1f + "\"?",
+      "أنهي حكم في ANA تركيزه العملي هو: \"" + P.p1fa + "\"؟",
+      ["Provision 3 (Rights and safety)|الحكم 3 (الحقوق والسلامة)", "Provision 4 (Accountability)|الحكم 4 (المساءلة)", "Provision 1 (Respect)|الحكم 1 (الاحترام)", "Provision 2 (Patient commitment)|الحكم 2 (الالتزام للمريض)"],
+      2,
+      "التركيز العملي للحكم الأول: الكرامة والتعاطف والحساسية الثقافية وعدم التمييز."
+    ),
+    "What is the name of Provision 1 in the overview of the nine provisions?": M(
+      "In the overview of the nine provisions, which provision is named \"Respect\"?",
+      "في النظرة العامة للأحكام التسعة، أنهي حكم اسمه \"الاحترام\" (Respect)؟",
+      ["Provision 1|الحكم 1", "Provision 2|الحكم 2", "Provision 3|الحكم 3", "Provision 4|الحكم 4"],
+      0,
+      "الحكم الأول في النظرة العامة هو: الاحترام (Respect)."
+    ),
+
+    // --- Provision 2 ---
+    "What does ANA Provision 2 (Patient commitment) state?": M(
+      "Making the patient—whether an individual, family, group, community, or population—the primary commitment is the core of which ANA provision?",
+      "جعل المريض — سواء فرد أو عيلة أو مجموعة أو مجتمع أو سكان — هو الالتزام الأساسي، ده جوهر أنهي حكم في ANA؟",
+      ["Provision 3 (Rights and safety)|الحكم 3 (الحقوق والسلامة)", "Provision 1 (Respect)|الحكم 1 (الاحترام)", "Provision 5 (Duties to self)|الحكم 5 (الواجبات للنفس)", "Provision 2 (Patient commitment)|الحكم 2 (الالتزام للمريض)"],
+      3,
+      "جعل المريض هو الالتزام الأساسي ده جوهر الحكم الثاني (الالتزام للمريض)."
+    ),
+    "What is the practical focus of ANA Provision 2 (Patient commitment)?": M(
+      "Which ANA provision has this practical focus: \"" + P.p2f + "\"?",
+      "أنهي حكم في ANA تركيزه العملي هو: \"" + P.p2fa + "\"؟",
+      ["Provision 3 (Rights and safety)|الحكم 3 (الحقوق والسلامة)", "Provision 5 (Duties to self)|الحكم 5 (الواجبات للنفس)", "Provision 2 (Patient commitment)|الحكم 2 (الالتزام للمريض)", "Provision 1 (Respect)|الحكم 1 (الاحترام)"],
+      2,
+      "التركيز العملي للحكم الثاني: الرعاية المتمحورة حوالين المريض والثقة والتفضيلات والقرارات المشتركة."
+    ),
+    "What is the name of Provision 2 in the overview of the nine provisions?": M(
+      "In the overview of the nine provisions, which provision is named \"Patient commitment\"?",
+      "في النظرة العامة للأحكام التسعة، أنهي حكم اسمه \"الالتزام تجاه المريض\" (Patient commitment)؟",
+      ["Provision 1|الحكم 1", "Provision 2|الحكم 2", "Provision 3|الحكم 3", "Provision 4|الحكم 4"],
+      1,
+      "الحكم الثاني في النظرة العامة هو: الالتزام تجاه المريض (Patient commitment)."
+    ),
+
+    // --- Provision 3 ---
+    "What does ANA Provision 3 (Rights and safety) state?": M(
+      "Promoting, advocating for, and protecting the rights, health, and safety of the patient is the duty stated in which ANA provision?",
+      "تشجيع والدفاع عن وحماية حقوق وصحة وسلامة المريض ده الواجب المذكور في أنهي حكم في ANA؟",
+      ["Provision 1 (Respect)|الحكم 1 (الاحترام)", "Provision 6 (Ethical workplace)|الحكم 6 (بيئة الشغل الأخلاقية)", "Provision 3 (Rights and safety)|الحكم 3 (الحقوق والسلامة)", "Provision 2 (Patient commitment)|الحكم 2 (الالتزام للمريض)"],
+      2,
+      "الدفاع عن حقوق المريض وصحته وسلامته هو واجب الحكم الثالث (الحقوق والسلامة)."
+    ),
+    "What is the practical focus of ANA Provision 3 (Rights and safety)?": M(
+      "Which ANA provision has this practical focus: \"" + P.p3f + "\"?",
+      "أنهي حكم في ANA تركيزه العملي هو: \"" + P.p3fa + "\"؟",
+      ["Provision 1 (Respect)|الحكم 1 (الاحترام)", "Provision 3 (Rights and safety)|الحكم 3 (الحقوق والسلامة)", "Provision 2 (Patient commitment)|الحكم 2 (الالتزام للمريض)", "Provision 6 (Ethical workplace)|الحكم 6 (بيئة الشغل الأخلاقية)"],
+      1,
+      "التركيز العملي للحكم الثالث: الدفاع عن المريض والخصوصية والسرية والموافقة المستنيرة والكلام عن المخاطر."
+    ),
+    "What is the name of Provision 3 in the overview of the nine provisions?": M(
+      "In the overview of the nine provisions, which provision is named \"Rights and safety\"?",
+      "في النظرة العامة للأحكام التسعة، أنهي حكم اسمه \"الحقوق والسلامة\" (Rights and safety)؟",
+      ["Provision 1|الحكم 1", "Provision 2|الحكم 2", "Provision 3|الحكم 3", "Provision 4|الحكم 4"],
+      2,
+      "الحكم الثالث في النظرة العامة هو: الحقوق والسلامة (Rights and safety)."
+    ),
+
+    // --- Provision 4 ---
+    "What does ANA Provision 4 (Accountability) state?": M(
+      "Having authority, accountability, and responsibility for nursing practice and making decisions to provide optimal care belongs to which ANA provision?",
+      "امتلاك السلطة والمساءلة والمسؤولية عن ممارسة التمريض واتخاذ قرارات لتقديم أفضل رعاية يخص أنهي حكم في ANA؟",
+      ["Provision 6 (Ethical workplace)|الحكم 6 (بيئة الشغل الأخلاقية)", "Provision 5 (Duties to self)|الحكم 5 (الواجبات للنفس)", "Provision 7 (Professional advancement)|الحكم 7 (التقدم المهني)", "Provision 4 (Accountability)|الحكم 4 (المساءلة)"],
+      3,
+      "السلطة والمساءلة والمسؤولية واتخاذ القرارات لتقديم الرعاية المثلى تخص الحكم الرابع (المساءلة)."
+    ),
+    "What is the practical focus of ANA Provision 4 (Accountability)?": M(
+      "Which ANA provision has this practical focus: \"" + P.p4f + "\"?",
+      "أنهي حكم في ANA تركيزه العملي هو: \"" + P.p4fa + "\"؟",
+      ["Provision 4 (Accountability)|الحكم 4 (المساءلة)", "Provision 7 (Professional advancement)|الحكم 7 (التقدم المهني)", "Provision 5 (Duties to self)|الحكم 5 (الواجبات للنفس)", "Provision 6 (Ethical workplace)|الحكم 6 (بيئة الشغل الأخلاقية)"],
+      0,
+      "التركيز العملي للحكم الرابع: الحكم السريري الآمن، التفويض الصح، التوثيق، والمساءلة."
+    ),
+    "What is the name of Provision 4 in the overview of the nine provisions?": M(
+      "In the overview of the nine provisions, which provision is named \"Accountability\"?",
+      "في النظرة العامة للأحكام التسعة، أنهي حكم اسمه \"المساءلة\" (Accountability)؟",
+      ["Provision 4|الحكم 4", "Provision 5|الحكم 5", "Provision 6|الحكم 6", "Provision 7|الحكم 7"],
+      0,
+      "الحكم الرابع في النظرة العامة هو: المساءلة (Accountability)."
+    ),
+
+    // --- Provision 5 ---
+    "What does ANA Provision 5 (Duties to self) state?": M(
+      "Owing the same duties to self as to others—including preserving integrity, maintaining competence, and pursuing personal and professional growth—belongs to which ANA provision?",
+      "إن الممرض عليه نفس الواجبات لنفسه زي الآخرين، بما فيها الحفاظ على النزاهة والكفاءة والتطوير الشخصي والمهني، ده يخص أنهي حكم في ANA؟",
+      ["Provision 5 (Duties to self)|الحكم 5 (الواجبات للنفس)", "Provision 4 (Accountability)|الحكم 4 (المساءلة)", "Provision 8 (Collaboration)|الحكم 8 (التعاون)", "Provision 6 (Ethical workplace)|الحكم 6 (بيئة الشغل الأخلاقية)"],
+      0,
+      "الواجبات تجاه النفس زي الآخرين والحفاظ على النزاهة والكفاءة تخص الحكم الخامس."
+    ),
+    "What is the practical focus of ANA Provision 5 (Duties to self)?": M(
+      "Which ANA provision has this practical focus: \"" + P.p5f + "\"?",
+      "أنهي حكم في ANA تركيزه العملي هو: \"" + P.p5fa + "\"؟",
+      ["Provision 4 (Accountability)|الحكم 4 (المساءلة)", "Provision 5 (Duties to self)|الحكم 5 (الواجبات للنفس)", "Provision 6 (Ethical workplace)|الحكم 6 (بيئة الشغل الأخلاقية)", "Provision 8 (Collaboration)|الحكم 8 (التعاون)"],
+      1,
+      "التركيز العملي للحكم الخامس: الرعاية الذاتية والحدود المهنية والتعلم المستمر والنزاهة الشخصية."
+    ),
+    "What is the name of Provision 5 in the overview of the nine provisions?": M(
+      "In the overview of the nine provisions, which provision is named \"Duties to self\"?",
+      "في النظرة العامة للأحكام التسعة، أنهي حكم اسمه \"الواجبات تجاه النفس\" (Duties to self)؟",
+      ["Provision 4|الحكم 4", "Provision 5|الحكم 5", "Provision 6|الحكم 6", "Provision 7|الحكم 7"],
+      1,
+      "الحكم الخامس في النظرة العامة هو: الواجبات تجاه النفس (Duties to self)."
+    ),
+
+    // --- Provision 6 ---
+    "What does ANA Provision 6 (Ethical workplace) state?": M(
+      "Establishing, maintaining, and improving the ethical environment of the work setting and conditions that support safe, quality care is stated in which ANA provision?",
+      "بناء والحفاظ على وتحسين البيئة الأخلاقية لمكان الشغل والظروف الداعمة لرعاية آمنة وعالية الجودة مذكور في أنهي حكم في ANA؟",
+      ["Provision 5 (Duties to self)|الحكم 5 (الواجبات للنفس)", "Provision 6 (Ethical workplace)|الحكم 6 (بيئة الشغل الأخلاقية)", "Provision 9 (Social justice)|الحكم 9 (العدالة الاجتماعية)", "Provision 4 (Accountability)|الحكم 4 (المساءلة)"],
+      1,
+      "البيئة الأخلاقية لمكان الشغل تخص الحكم السادس."
+    ),
+    "What is the practical focus of ANA Provision 6 (Ethical workplace)?": M(
+      "Which ANA provision has this practical focus: \"" + P.p6f + "\"?",
+      "أنهي حكم في ANA تركيزه العملي هو: \"" + P.p6fa + "\"؟",
+      ["Provision 5 (Duties to self)|الحكم 5 (الواجبات للنفس)", "Provision 4 (Accountability)|الحكم 4 (المساءلة)", "Provision 9 (Social justice)|الحكم 9 (العدالة الاجتماعية)", "Provision 6 (Ethical workplace)|الحكم 6 (بيئة الشغل الأخلاقية)"],
+      3,
+      "التركيز العملي للحكم السادس: ثقافة احترام، طاقم آمن، عدالة، شغل جماعي، ومحاربة التنمر."
+    ),
+    "What is the name of Provision 6 in the overview of the nine provisions?": M(
+      "In the overview of the nine provisions, which provision is named \"Ethical workplace\"?",
+      "في النظرة العامة للأحكام التسعة، أنهي حكم اسمه \"بيئة العمل الأخلاقية\" (Ethical workplace)؟",
+      ["Provision 4|الحكم 4", "Provision 5|الحكم 5", "Provision 6|الحكم 6", "Provision 7|الحكم 7"],
+      2,
+      "الحكم السادس في النظرة العامة هو: بيئة العمل الأخلاقية (Ethical workplace)."
+    ),
+
+    // --- Provision 7 ---
+    "What does ANA Provision 7 (Professional advancement) state?": M(
+      "Advancing the profession through research, scholarly inquiry, professional standards development, and nursing and health policy generation belongs to which ANA provision?",
+      "تطوير المهنة عبر البحث العلمي والاستقصاء العلمي وتطوير المعايير المهنية وصياغة السياسات الصحية يخص أنهي حكم في ANA؟",
+      ["Provision 8 (Collaboration)|الحكم 8 (التعاون)", "Provision 9 (Social justice)|الحكم 9 (العدالة الاجتماعية)", "Provision 6 (Ethical workplace)|الحكم 6 (بيئة الشغل الأخلاقية)", "Provision 7 (Professional advancement)|الحكم 7 (التقدم المهني)"],
+      3,
+      "تطوير المهنة بالبحث والمعايير والسياسات يخص الحكم السابع (التقدم المهني)."
+    ),
+    "What is the practical focus of ANA Provision 7 (Professional advancement)?": M(
+      "Which ANA provision has this practical focus: \"" + P.p7f + "\"?",
+      "أنهي حكم في ANA تركيزه العملي هو: \"" + P.p7fa + "\"؟",
+      ["Provision 9 (Social justice)|الحكم 9 (العدالة الاجتماعية)", "Provision 6 (Ethical workplace)|الحكم 6 (بيئة الشغل الأخلاقية)", "Provision 7 (Professional advancement)|الحكم 7 (التقدم المهني)", "Provision 8 (Collaboration)|الحكم 8 (التعاون)"],
+      2,
+      "التركيز العملي للحكم السابع: الشغل المبني على الدليل ونزاهة البحث والتعليم والابتكار وتطوير السياسات."
+    ),
+    "What is the name of Provision 7 in the overview of the nine provisions?": M(
+      "In the overview of the nine provisions, which provision is named \"Professional advancement\"?",
+      "في النظرة العامة للأحكام التسعة، أنهي حكم اسمه \"التقدم المهني\" (Professional advancement)؟",
+      ["Provision 6|الحكم 6", "Provision 7|الحكم 7", "Provision 8|الحكم 8", "Provision 9|الحكم 9"],
+      1,
+      "الحكم السابع في النظرة العامة هو: التقدم المهني (Professional advancement)."
+    ),
+
+    // --- Provision 8 ---
+    "What does ANA Provision 8 (Collaboration) state?": M(
+      "Collaborating with other health professionals and the public to protect human rights, promote health diplomacy, and reduce health disparities is stated in which ANA provision?",
+      "التعاون مع باقي المهنيين الصحيين والجمهور لحماية حقوق الإنسان وتعزيز الدبلوماسية الصحية وتقليل الفوارق الصحية مذكور في أنهي حكم في ANA؟",
+      ["Provision 7 (Professional advancement)|الحكم 7 (التقدم المهني)", "Provision 8 (Collaboration)|الحكم 8 (التعاون)", "Provision 6 (Ethical workplace)|الحكم 6 (بيئة الشغل الأخلاقية)", "Provision 9 (Social justice)|الحكم 9 (العدالة الاجتماعية)"],
+      1,
+      "التعاون لحماية حقوق الإنسان والدبلوماسية الصحية وتقليل الفوارق يخص الحكم الثامن."
+    ),
+    "What is the practical focus of ANA Provision 8 (Collaboration)?": M(
+      "Which ANA provision has this practical focus: \"" + P.p8f + "\"?",
+      "أنهي حكم في ANA تركيزه العملي هو: \"" + P.p8fa + "\"؟",
+      ["Provision 6 (Ethical workplace)|الحكم 6 (بيئة الشغل الأخلاقية)", "Provision 9 (Social justice)|الحكم 9 (العدالة الاجتماعية)", "Provision 7 (Professional advancement)|الحكم 7 (التقدم المهني)", "Provision 8 (Collaboration)|الحكم 8 (التعاون)"],
+      3,
+      "التركيز العملي للحكم الثامن: التعاون بين المهن وشراكة المجتمع والشمول والوصول العادل."
+    ),
+    "What is the name of Provision 8 in the overview of the nine provisions?": M(
+      "In the overview of the nine provisions, which provision is named \"Collaboration\"?",
+      "في النظرة العامة للأحكام التسعة، أنهي حكم اسمه \"التعاون\" (Collaboration)؟",
+      ["Provision 6|الحكم 6", "Provision 7|الحكم 7", "Provision 8|الحكم 8", "Provision 9|الحكم 9"],
+      2,
+      "الحكم الثامن في النظرة العامة هو: التعاون (Collaboration)."
+    ),
+
+    // --- Provision 9 ---
+    "What does ANA Provision 9 (Social justice) state?": M(
+      "Articulating nursing values, maintaining professional integrity, and integrating social justice into nursing and health policy through professional organizations is stated in which ANA provision?",
+      "توضيح قيم التمريض والحفاظ على النزاهة المهنية ودمج العدالة الاجتماعية في السياسات عبر المنظمات المهنية مذكور في أنهي حكم في ANA؟",
+      ["Provision 7 (Professional advancement)|الحكم 7 (التقدم المهني)", "Provision 8 (Collaboration)|الحكم 8 (التعاون)", "Provision 6 (Ethical workplace)|الحكم 6 (بيئة الشغل الأخلاقية)", "Provision 9 (Social justice)|الحكم 9 (العدالة الاجتماعية)"],
+      3,
+      "دمج العدالة الاجتماعية في السياسات وإعلان قيم التمريض عبر المنظمات المهنية يخص الحكم التاسع."
+    ),
+    "What is the practical focus of ANA Provision 9 (Social justice)?": M(
+      "Which ANA provision has this practical focus: \"" + P.p9f + "\"?",
+      "أنهي حكم في ANA تركيزه العملي هو: \"" + P.p9fa + "\"؟",
+      ["Provision 8 (Collaboration)|الحكم 8 (التعاون)", "Provision 7 (Professional advancement)|الحكم 7 (التقدم المهني)", "Provision 9 (Social justice)|الحكم 9 (العدالة الاجتماعية)", "Provision 6 (Ethical workplace)|الحكم 6 (بيئة الشغل الأخلاقية)"],
+      2,
+      "التركيز العملي للحكم التاسع: المناصرة المهنية والسياسات الأخلاقية والعدالة الاجتماعية وتقليل التفاوتات."
+    ),
+    "What is the name of Provision 9 in the overview of the nine provisions?": M(
+      "In the overview of the nine provisions, which provision is named \"Social justice\"?",
+      "في النظرة العامة للأحكام التسعة، أنهي حكم اسمه \"العدالة الاجتماعية\" (Social justice)؟",
+      ["Provision 6|الحكم 6", "Provision 7|الحكم 7", "Provision 8|الحكم 8", "Provision 9|الحكم 9"],
+      3,
+      "الحكم التاسع في النظرة العامة هو: العدالة الاجتماعية (Social justice)."
+    )
+  };
+
+  QUESTION_BANK.forEach(function (sec) {
+    if (sec.lectureIdx !== 1) return;
+    sec.questions.forEach(function (q, idx) {
+      if (q.isTF) return;
+      var rep = replacements[q.en];
+      if (rep) {
+        rep.num = q.num;
+        rep._transDone = true;
+        sec.questions[idx] = rep;
+      }
+    });
+  });
+
+  if (typeof buildSectionList === "function") buildSectionList();
+  if (typeof updateHomeStats === "function") updateHomeStats();
+})();
+</script>
 </body>
 </html>
